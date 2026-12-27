@@ -5,7 +5,7 @@ stages:
     deps:
     - path: data/raw/
       hash: md5
-      md5: 4ea249e38bad16ef1676797200645184.dir
+      md5: d858063b11ab1e22a2037fe82214d880.dir
       size: 14824
       nfiles: 2
     - path: src/preprocess.py
@@ -15,14 +15,14 @@ stages:
     outs:
     - path: data/processed/data.csv
       hash: md5
-      md5: a614b9f7cb023c00ab48375dfd6c2ed1
+      md5: 50b72c13a5c793c44e3de5306e5ceada
       size: 18561
   train:
     cmd: python src/train.py
     deps:
     - path: data/processed/data.csv
       hash: md5
-      md5: a614b9f7cb023c00ab48375dfd6c2ed1
+      md5: 50b72c13a5c793c44e3de5306e5ceada
       size: 18561
     - path: src/train.py
       hash: md5
@@ -31,17 +31,17 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: 8145fa3a87d31de7b57b6a0d29fe4911
+      md5: 3529ca5827e46f92ea14aa600cebd9cd
       size: 34
     - path: model.pkl
       hash: md5
-      md5: f52f6674042e991fb88bb9d322c65557
-      size: 370897
+      md5: 562f0be054a512a82d20e85ff6ee1b3a
+      size: 371185
   collect:
     cmd: python src/collect.py
     outs:
     - path: data/raw/
       hash: md5
-      md5: 4ea249e38bad16ef1676797200645184.dir
+      md5: d858063b11ab1e22a2037fe82214d880.dir
       size: 14824
       nfiles: 2
